@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vote for General Secretary</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f0f0f0;
+      padding: 50px;
+    }
+    .vote-box {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+    }
+    #message {
+      margin-top: 20px;
+      text-align: center;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="vote-box">
+    <h2>General Secretary</h2>
+    <form id="voteForm">
+      <label><input type="radio" name="candidate" value="Rahul Modi"> 1. Rahul Modi</label>
+      <label><input type="radio" name="candidate" value="Narendra Gandhi"> 2. Narendra Gandhi</label>
+      <label><input type="radio" name="candidate" value="Hitman Gogoi"> 3. Hitman Gogoi</label>
+      <label><input type="radio" name="candidate" value="NOTA"> 4. NOTA</label>
+      <button type="submit">Submit Vote</button>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    document.getElementById("voteForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const selected = document.querySelector('input[name="candidate"]:checked');
+      if (!selected) {
+        alert("Please select an option.");
+        return;
+      }
+
+      // Save vote in browser (user can't vote again)
+      if (localStorage.getItem("voted") === "yes") {
+        document.getElementById("message").innerText = "You have already voted!";
+        return;
+      }
+
+      localStorage.setItem("voted", "yes");
+      document.getElementById("voteForm").style.display = "none";
+      document.getElementById("message").innerText = "Thank you for voting!";
+    });
+  </script>
+</body>
+</html>
